@@ -1,0 +1,57 @@
+1. Chapter 2: Meaningful Names
+The Core Philosophy: Code should be as easy to read as a well-written novel. If you have to look at a variable name and then look at the code to understand what it does, the name has failed.
+
+Use Intention-Revealing Names: Avoid generic names like var1, list, or data. Instead of int d; // elapsed time in days, use int elapsedTimeInDays;.
+
+Avoid Disinformation: Don't name a group of accounts accountList unless it is actually a List. Use accounts or accountGroup instead.
+
+Make Meaningful Distinctions: Avoid "noise words." If you have a class called Product, don't create another called ProductData or ProductInfo if they represent the same thing.
+
+Pick One Word per Concept: Stay consistent. Don't use fetch, retrieve, and get for the same action in different classes.
+
+Summary: Proper naming is about communication. Good names act as documentation, reducing the mental overhead for anyone (including your future self) reading the code.
+
+2. Chapter 3: Functions
+The Core Philosophy: Functions should be small. Then, they should be made smaller than that.
+
+The Single Responsibility Principle (SRP): A function should do one thing, do it well, and do it only.
+
+The Stepdown Rule: Code should read like a top-down narrative. Every function should be followed by those at the next level of abstraction.
+
+Arguments: The ideal number of arguments for a function is zero (niladic). Next comes one (monadic), followed by two (dyadic). Three (triadic) should be avoided where possible.
+
+No Side Effects: A function shouldn't do something hidden (like changing a global variable) while claiming to do something else (like checking a password).
+
+Summary: Smaller functions are easier to test, easier to understand, and less likely to contain hidden bugs. They are the building blocks of modular software.
+
+3. Chapter 4: Comments
+The Core Philosophy: "Don't comment bad code—rewrite it." Comments are often used to "cover up" failures to express ourselves in the code.
+
+Comments Lie: Code changes and evolves, but comments are often forgotten and become inaccurate over time. Only the code is the truth.
+
+Good Comments: * Legal comments (Copyright).
+
+Informative comments (explaining a complex Regex).
+
+Explanation of Intent (why a specific, perhaps non-obvious, decision was made).
+
+Warning of consequences (e.g., "This test takes 30 minutes to run").
+
+Bad Comments: Mumbling, redundant descriptions of obvious code, or "commented-out code" (which should simply be deleted thanks to version control like Git).
+
+Summary: Every time you write a comment, you should grimace a little and feel a failure of expression. Use them as a last resort, not a first step.
+
+4. Chapter 6: Objects and Data Structures
+The Core Philosophy: There is a fundamental "symmetry" between Objects and Data Structures, and they serve different purposes.
+
+Data Abstraction: Hiding the implementation is not just about putting a layer of functions between the variables. It is about exposing abstract interfaces that allow the user to manipulate the essence of the data, without knowing its implementation.
+
+Objects vs. Data Structures:
+
+Objects hide their data behind abstractions and expose functions that operate on that data.
+
+Data Structures expose their data and have no meaningful functions.
+
+The Law of Demeter: A module should not know about the innards of the objects it manipulates. "Talk to friends, not to strangers." (Avoid chains like object.getChild().getDetail().getProperty()).
+
+Summary: Choose the right tool for the job. Use Data Structures when you want to add new functions easily; use Objects when you want to add new data types easily.
